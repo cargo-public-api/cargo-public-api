@@ -985,7 +985,6 @@ dependencies = [
  "clap",
  "jiff",
  "pretty_assertions",
- "semver",
 ]
 
 [[package]]
@@ -1018,7 +1017,6 @@ dependencies = [
  "serde",
  "tempfile",
  "thiserror 2.0.21",
- "toml 1.0.3+spec-1.1.0",
  "tracing",
 ]
 

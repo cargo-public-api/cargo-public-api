@@ -1,6 +1,7 @@
 # `cargo-public-api` changelog
 
-## v0.52.1
+## v0.53.0
+* Sort trait object bounds so rendering does not change between nightly toolchains. The principal trait comes first, then auto traits in alphabetical order, e.g. `dyn Foo + Send + Sync`.
 * Use workaround for [rust-lang/rust#162274](https://github.com/rust-lang/rust/issues/162274) to avoid implementation details such as `RawVecInner` from erronously being reported as part of the public API.
 
 ## v0.52.0

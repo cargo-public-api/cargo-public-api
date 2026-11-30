@@ -7,6 +7,10 @@ pub struct CargoPublicApiVersionInfo {
 
 pub static TABLE: &[CargoPublicApiVersionInfo] = &[
     CargoPublicApiVersionInfo {
+        cargo_public_api_version: "0.53.x",
+        min_nightly_rust_version: "nightly-2025-11-22",
+    },
+    CargoPublicApiVersionInfo {
         cargo_public_api_version: "0.52.x",
         min_nightly_rust_version: "nightly-2025-11-22",
     },

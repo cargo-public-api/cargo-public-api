@@ -1,5 +1,8 @@
 # `cargo-public-api` changelog
 
+## v0.52.1
+* Use workaround for [rust-lang/rust#162274](https://github.com/rust-lang/rust/issues/162274) to avoid implementation details such as `RawVecInner` from erronously being reported as part of the public API.
+
 ## v0.52.0
 * Stop including function parameter names by default in the output. This avoids issues where
   renaming parameters shows up as API diffs. This is especially relevant for trait impls, where fn

@@ -1,5 +1,8 @@
 # rustdoc-json
 
+## v0.9.11
+* Add `rustdoc_json::Builder::extra_arg()` to allow for extra arguments to be passed to `rustdoc`.
+
 ## v0.9.10
 * Make renamed lib targets with `crate-type = ["rlib"]` work
 

@@ -38,6 +38,8 @@ fn public_api_for_manifest(
     let rustdoc_json = rustdoc_json::Builder::default()
         .toolchain("nightly")
         .manifest_path(&manifest_path)
+        // Work around https://github.com/rust-lang/rust/issues/162274.
+        .extra_arg("-Znext-solver=coherence")
         .build()?;
 
     let public_api = public_api::Builder::from_rustdoc_json(rustdoc_json).build()?;

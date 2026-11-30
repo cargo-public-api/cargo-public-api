@@ -38,6 +38,8 @@ pub fn rustdoc_json_path_for_crate(
         .toolchain("nightly")
         .target_dir(target_dir)
         .quiet(true)
+        // Work around https://github.com/rust-lang/rust/issues/162274.
+        .extra_arg("-Znext-solver=coherence")
         .build()
         .unwrap_or_else(|_| {
             panic!(

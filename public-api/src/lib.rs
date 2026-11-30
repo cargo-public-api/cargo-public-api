@@ -13,8 +13,12 @@
 //! to programmatically build rustdoc JSON. See below for example code. To
 //! manually build rustdoc JSON you would typically do something like this:
 //! ```sh
-//! cargo +nightly rustdoc -- -Z unstable-options --output-format json
+//! cargo +nightly rustdoc -- -Z unstable-options --output-format json -Znext-solver=coherence
 //! ```
+//! The `-Znext-solver=coherence` flag works around
+//! [rust-lang/rust#162274](https://github.com/rust-lang/rust/issues/162274) to
+//! avoid implementation details such as `RawVecInner` from erronously being
+//! reported as part of the public API
 //!
 //! # Examples
 //!

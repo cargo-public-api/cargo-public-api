@@ -1,7 +1,7 @@
 [package]
 edition = "2024"
 name = "rustdoc-json"
-version = "0.9.10"
+version = "0.9.11"
 description = "Utilities for working with rustdoc JSON."
 documentation = "https://docs.rs/rustdoc-json"
 keywords = ["rustdoc-json", "api", "doc"]

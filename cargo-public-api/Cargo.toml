@@ -39,7 +39,7 @@ features = ["serde"]
 
 [dependencies.rustdoc-json]
 path = "../rustdoc-json"
-version = "0.9.10"
+version = "0.9.11"
 
 [dependencies.public-api]
 path = "../public-api"

@@ -1,5 +1,8 @@
 # `public-api` changelog
 
+## v0.53.1
+* Make `PublicApi::assert_eq_or_update()` failures clearer with better labels and intuitive diff order (by bumping `snapshot-testing` to v0.1.9).
+
 ## v0.53.0
 * Sort trait object bounds so rendering does not change between nightly toolchains. The principal trait comes first, then auto traits in alphabetical order, e.g. `dyn Foo + Send + Sync`.
 

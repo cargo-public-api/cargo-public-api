@@ -1,7 +1,7 @@
 [package]
 edition = "2024"
 name = "public-api"
-version = "0.53.0"
+version = "0.53.1"
 description = "List and diff the public API of Rust library crates. Relies on rustdoc JSON output from the nightly toolchain."
 documentation = "https://docs.rs/public-api"
 keywords = ["semver", "rustdoc-json", "diff", "cargo"]
@@ -27,7 +27,7 @@ version = "1.0.104"
 features = ["unbounded_depth"]
 
 [dependencies.snapshot-testing]
-version = "0.1.8"
+version = "0.1.9"
 optional = true
 
 [dependencies.rustdoc-types]
@@ -37,7 +37,6 @@ version = "0.61.0"
 anyhow = "1.0.75"
 assert_cmd = "2.2.0"
 pretty_assertions = "1.4.1"
-snapshot-testing = "0.1.8"
 tempfile = "3.19.1"
 
 [dev-dependencies.itertools]

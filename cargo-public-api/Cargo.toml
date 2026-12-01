@@ -43,7 +43,7 @@ version = "0.9.11"
 
 [dependencies.public-api]
 path = "../public-api"
-version = "0.53.0"
+version = "0.53.1"
 
 [dependencies.serde]
 version = "1.0.179"
@@ -78,4 +78,4 @@ features = ["alloc"]
 assert_cmd = "2.2.0"
 home = "0.5.12"
 tempfile = "3.27.0"
-snapshot-testing = "0.1.8"
+snapshot-testing = "0.1.9"

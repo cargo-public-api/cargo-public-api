@@ -156,7 +156,7 @@ dependencies = [
 
 [[package]]
 name = "cargo-public-api"
-version = "0.52.0"
+version = "0.53.0"
 dependencies = [
  "anyhow",
  "assert_cmd",
@@ -918,7 +918,7 @@ dependencies = [
 
 [[package]]
 name = "public-api"
-version = "0.52.2"
+version = "0.53.0"
 dependencies = [
  "anyhow",
  "assert_cmd",
@@ -985,7 +985,6 @@ dependencies = [
  "clap",
  "jiff",
  "pretty_assertions",
- "semver",
 ]
 
 [[package]]
@@ -1009,7 +1008,7 @@ checksum = "781442f29170c5c93b7185ad559492601acdc71d5bb0706f5868094f45cfcd08"
 
 [[package]]
 name = "rustdoc-json"
-version = "0.9.10"
+version = "0.9.11"
 dependencies = [
  "assert_cmd",
  "cargo-manifest",
@@ -1018,7 +1017,6 @@ dependencies = [
  "serde",
  "tempfile",
  "thiserror 2.0.21",
- "toml 1.0.3+spec-1.1.0",
  "tracing",
 ]
 

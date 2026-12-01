@@ -143,7 +143,9 @@ pub fn builder_from_args(argst: &ArgsAndToolchain) -> rustdoc_json::Builder {
         .manifest_path(&args.manifest_path)
         .all_features(args.all_features)
         .no_default_features(args.no_default_features)
-        .features(&args.features);
+        .features(&args.features)
+        // Work around https://github.com/rust-lang/rust/issues/162274.
+        .extra_arg("-Znext-solver=coherence");
     if let Some(toolchain) = &argst.toolchain {
         builder = builder.toolchain(toolchain);
     }

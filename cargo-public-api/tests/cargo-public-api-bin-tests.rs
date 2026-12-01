@@ -242,7 +242,7 @@ fn one_day_before_minimum_nightly_rust_version() {
 fn compilation_error_toolchain() {
     test_unusable_toolchain(
         TestCmd::with_proxy_toolchain(COMPILATION_ERROR_TOOLCHAIN).with_separate_target_dir(),
-        "generic associated types are unstable",
+        "unknown debugging option: `next-solver`",
     );
 }
 
@@ -1267,6 +1267,8 @@ fn rustdoc_json_builder_for_crate(
         .toolchain("nightly")
         .target_dir(target_dir)
         .quiet(true)
+        // Work around https://github.com/rust-lang/rust/issues/162274.
+        .extra_arg("-Znext-solver=coherence")
 }
 
 /// A git repository that lives during the duration of a test. Having each test

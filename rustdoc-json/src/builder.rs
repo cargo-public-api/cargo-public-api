@@ -91,6 +91,7 @@ fn cargo_rustdoc_command(options: &Builder) -> Result<Command, BuildError> {
         package_target,
         document_private_items,
         cap_lints,
+        extra_args,
         envs,
     } = options;
 
@@ -159,6 +160,7 @@ fn cargo_rustdoc_command(options: &Builder) -> Result<Command, BuildError> {
     if let Some(cap_lints) = cap_lints {
         command.args(["--cap-lints", cap_lints]);
     }
+    command.args(extra_args);
     command.envs(envs);
     Ok(command)
 }
@@ -294,6 +296,7 @@ pub struct Builder {
     package_target: PackageTarget,
     document_private_items: bool,
     cap_lints: Option<String>,
+    extra_args: Vec<OsString>,
     envs: HashMap<OsString, OsString>,
 }
 
@@ -314,6 +317,7 @@ impl Default for Builder {
             package_target: PackageTarget::default(),
             document_private_items: false,
             cap_lints: Some(String::from("warn")),
+            extra_args: vec![],
             envs: HashMap::new(),
         }
     }
@@ -445,6 +449,16 @@ impl Builder {
     #[must_use]
     pub fn cap_lints(mut self, cap_lints: Option<impl AsRef<str>>) -> Self {
         self.cap_lints = cap_lints.map(|c| c.as_ref().to_owned());
+        self
+    }
+
+    /// Append an argument to rustdoc JSON build command.
+    ///
+    /// Call this method multiple times to pass multiple arguments. Each call
+    /// passes exactly one argument, without splitting it on whitespace.
+    #[must_use]
+    pub fn extra_arg(mut self, arg: impl AsRef<OsStr>) -> Self {
+        self.extra_args.push(arg.as_ref().to_owned());
         self
     }
 

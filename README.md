@@ -89,6 +89,8 @@ fn public_api() {
     // Build rustdoc JSON.
     let rustdoc_json = rustdoc_json::Builder::default()
         .toolchain(public_api::MINIMUM_NIGHTLY_RUST_VERSION)
+        // Work around https://github.com/rust-lang/rust/issues/162274.
+        .extra_arg("-Znext-solver=coherence")
         .build()
         .unwrap();
 
@@ -153,7 +155,7 @@ cargo public-api -sss
 
 | Version          | Understands the rustdoc JSON output of  |
 | ---------------- | --------------------------------------- |
-| 0.52.x           | nightly-2025-11-22 —                    |
+| 0.52.x — 0.53.x  | nightly-2025-11-22 —                    |
 | 0.50.x — 0.51.x  | nightly-2025-08-02 — nightly-2025-11-21 |
 | 0.49.x           | nightly-2025-07-17 — nightly-2025-08-01 |
 | 0.48.x           | nightly-2025-06-22 — nightly-2025-07-16 |

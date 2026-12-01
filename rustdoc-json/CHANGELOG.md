@@ -1,5 +1,8 @@
 # rustdoc-json
 
+## v0.9.11
+* Add `rustdoc_json::Builder::extra_arg()` to allow for extra arguments to be passed to `rustdoc`. It allows working around [https://github.com/rust-lang/rust/issues/162274 Rustdoc "Auto Trait Implementations" is showing private types instead of the relevant generic bounds](https://github.com/rust-lang/rust/issues/162274) with `.extra_arg("-Znext-solver=coherence")`.
+
 ## v0.9.10
 * Make renamed lib targets with `crate-type = ["rlib"]` work
 

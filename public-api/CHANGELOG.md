@@ -1,5 +1,8 @@
 # `public-api` changelog
 
+## v0.53.0
+* Sort trait object bounds so rendering does not change between nightly toolchains. The principal trait comes first, then auto traits in alphabetical order, e.g. `dyn Foo + Send + Sync`.
+
 ## v0.52.2
 * Bump `MINIMUM_NIGHTLY_RUST_VERSION` from incorrect `nightly-2025-08-02` to correct `nightly-2025-11-22`.
 

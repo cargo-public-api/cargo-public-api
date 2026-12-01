@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 set -o nounset -o errexit -o pipefail
 
+existing_prs=$(gh api --paginate 'repos/cargo-public-api/cargo-public-api/pulls?state=open&per_page=100' \
+    --jq '.[] | select(.head.ref | startswith("auto-bless/")) | .html_url')
+if [[ -n "$existing_prs" ]]; then
+    echo "Skipping auto-bless; an open bless PR already exists:"
+    echo "$existing_prs"
+    exit 0
+fi
+
 # When this script is run there are already local git repo changes with new
 # blessed output using latest nightly toolchain. Create a branch to work with.
 nightly_version="nightly-$(date +'%Y-%m-%d')"

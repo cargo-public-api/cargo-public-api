@@ -45,8 +45,8 @@ fn list_public_items() {
 
     cmd.args(["--manifest-path", "../public-api/Cargo.toml"]);
     cmd.assert()
-        .stdout_with_insta("list_public_items")
-        .success();
+        .success()
+        .stdout_with_insta("list_public_items");
 }
 
 #[test]
@@ -55,8 +55,8 @@ fn list_public_items_omit_blanket_impls() {
     cmd.arg("--omit");
     cmd.arg("blanket-impls");
     cmd.assert()
-        .stdout_with_insta("omit-blanket-impls")
-        .success();
+        .success()
+        .stdout_with_insta("omit-blanket-impls");
 }
 
 #[test]
@@ -65,8 +65,8 @@ fn list_public_items_omit_auto_trait_impls_impls() {
     cmd.arg("--omit");
     cmd.arg("auto-trait-impls");
     cmd.assert()
-        .stdout_with_insta("omit-auto-trait-impls")
-        .success();
+        .success()
+        .stdout_with_insta("omit-auto-trait-impls");
 }
 
 #[test]
@@ -75,8 +75,8 @@ fn list_public_items_omit_auto_derived_impls() {
     cmd.arg("--omit");
     cmd.arg("auto-derived-impls");
     cmd.assert()
-        .stdout_with_insta("omit-auto-derived-impls")
-        .success();
+        .success()
+        .stdout_with_insta("omit-auto-derived-impls");
 }
 
 // All three tests should have the same output.
@@ -88,8 +88,8 @@ fn list_public_items_include_function_parameter_names() {
     cmd.arg("--include");
     cmd.arg("function-parameter-names");
     cmd.assert()
-        .stdout_with_insta(FUNCTION_PARAMETER_NAMES_OUTPUT_PATH)
-        .success();
+        .success()
+        .stdout_with_insta(FUNCTION_PARAMETER_NAMES_OUTPUT_PATH);
 }
 
 #[test]
@@ -97,8 +97,8 @@ fn list_public_items_include_function_parameter_names_with_v() {
     let mut cmd = TestCmd::as_subcommand_without_args().with_test_repo();
     cmd.arg("-v"); // Note the verbose flag
     cmd.assert()
-        .stdout_with_insta(FUNCTION_PARAMETER_NAMES_OUTPUT_PATH)
-        .success();
+        .success()
+        .stdout_with_insta(FUNCTION_PARAMETER_NAMES_OUTPUT_PATH);
 }
 
 #[test]
@@ -106,8 +106,8 @@ fn list_public_items_include_function_parameter_names_with_verbose() {
     let mut cmd = TestCmd::as_subcommand_without_args().with_test_repo();
     cmd.arg("--verbose"); // Note the verbose flag
     cmd.assert()
-        .stdout_with_insta(FUNCTION_PARAMETER_NAMES_OUTPUT_PATH)
-        .success();
+        .success()
+        .stdout_with_insta(FUNCTION_PARAMETER_NAMES_OUTPUT_PATH);
 }
 
 #[test]
@@ -115,8 +115,8 @@ fn list_public_items_omit_auto_derived_impls_with_double_s() {
     let mut cmd = TestCmd::as_subcommand_without_args().with_test_repo();
     cmd.arg("-ss"); // Note the double -s
     cmd.assert()
-        .stdout_with_insta("omit-auto-derived-impls-with-double-s")
-        .success();
+        .success()
+        .stdout_with_insta("omit-auto-derived-impls-with-double-s");
 }
 
 #[test]
@@ -124,15 +124,15 @@ fn list_public_items_omit_auto_derived_impls_with_triple_s() {
     let mut cmd = TestCmd::as_subcommand_without_args().with_test_repo();
     cmd.arg("-sss"); // Note the triple -s
     cmd.assert()
-        .stdout_with_insta("omit-auto-derived-impls-with-triple-s")
-        .success();
+        .success()
+        .stdout_with_insta("omit-auto-derived-impls-with-triple-s");
 }
 
 #[test]
 fn list_public_items_with_lint_error() {
     let mut cmd = TestCmd::new().with_separate_target_dir();
     cmd.args(["--manifest-path", "../test-apis/lint_error/Cargo.toml"]);
-    cmd.assert().stdout_with_insta("lint_error_list").success();
+    cmd.assert().success().stdout_with_insta("lint_error_list");
 }
 
 /// Ensure we can handle when
@@ -154,7 +154,7 @@ fn list_public_items_with_lint_error() {
 fn list_public_items_with_other_lib_name() {
     let mut cmd = TestCmd::new().with_separate_target_dir();
     cmd.args(["--manifest-path", "../test-apis/other-lib-name/Cargo.toml"]);
-    cmd.assert().stdout_with_insta("other_lib_name").success();
+    cmd.assert().success().stdout_with_insta("other_lib_name");
 }
 
 #[test]
@@ -186,9 +186,9 @@ fn renamed_binary_works_as_subcommand() {
     cmd.arg("-h");
     Command::from_std(cmd)
         .assert()
+        .success()
         .stderr(contains(""))
-        .stdout_with_insta("help-short")
-        .success();
+        .stdout_with_insta("help-short");
 }
 
 #[test]
@@ -202,11 +202,11 @@ fn debug_logging() {
     let mut cmd = TestCmd::new().with_test_repo();
     cmd.cmd().env("RUST_LOG", "debug");
     cmd.assert()
+        .success()
         .stderr(
             predicates::str::contains(indication_1).and(predicates::str::contains(indication_2)),
         )
-        .stdout_with_insta("test_repo_api_latest")
-        .success();
+        .stdout_with_insta("test_repo_api_latest");
 }
 
 /// This allows us to test two things, namely that
@@ -287,8 +287,8 @@ fn list_public_items_explicit_manifest_path() {
     cmd.arg("--manifest-path");
     cmd.arg(&test_repo_manifest);
     cmd.assert()
-        .stdout_with_insta("example_api-v0.3.0")
-        .success();
+        .success()
+        .stdout_with_insta("example_api-v0.3.0");
 }
 
 /// Make sure we can run the tool with a specified package from a virtual
@@ -299,7 +299,7 @@ fn list_public_items_via_package_spec() {
     cmd.current_dir("../test-apis/virtual-manifest");
     cmd.arg("--package");
     cmd.arg("specific-crate");
-    cmd.assert().stdout_with_insta("specific-crate").success();
+    cmd.assert().success().stdout_with_insta("specific-crate");
 }
 
 #[test]
@@ -324,8 +324,8 @@ fn target_arg() {
     cmd.arg("--target");
     cmd.arg(get_host_target_triple());
     cmd.assert()
-        .stdout_with_insta("test_repo_api_latest")
-        .success();
+        .success()
+        .stdout_with_insta("test_repo_api_latest");
 }
 
 #[test]
@@ -349,12 +349,12 @@ fn subcommand_invocation() {
         .without_cargo_colors()
         .with_test_repo();
     cmd.assert()
+        .success()
         .stdout_with_insta("test_repo_api_latest_not_simplified")
         // Sanity check that rustdoc JSON build progress is shown to users, i.e.
         // that we do not swallow stderr from the cargo rustdoc JSON building
         // subprocess
-        .stderr(contains("Documenting example_api"))
-        .success();
+        .stderr(contains("Documenting example_api"));
 }
 
 /// Make sure we can run the tool on an external directory as a cargo sub-command
@@ -366,8 +366,8 @@ fn subcommand_invocation_external_manifest() {
         "../test-apis/example_api-v0.3.0/Cargo.toml",
     ]);
     cmd.assert()
-        .stdout_with_insta("example_api-v0.3.0")
-        .success();
+        .success()
+        .stdout_with_insta("example_api-v0.3.0");
 }
 
 /// Make sure cargo subcommand args filtering of 'public-api' is not too
@@ -383,8 +383,8 @@ fn subcommand_invocation_public_api_arg() {
     cmd.current_dir(".."); // Enter git repo root so -p starts working
     cmd.args(["-p", "public-api"]);
     cmd.assert()
-        .stdout_with_insta("subcommand_invocation_public_api_arg")
-        .success();
+        .success()
+        .stdout_with_insta("subcommand_invocation_public_api_arg");
 }
 
 #[test]
@@ -400,8 +400,8 @@ fn minimal_toolchain_works() {
     ]);
 
     cmd.assert()
-        .stdout_with_insta("comprehensive_api_minimum_nightly_rust_version")
-        .success();
+        .success()
+        .stdout_with_insta("comprehensive_api_minimum_nightly_rust_version");
 }
 
 #[test]
@@ -416,12 +416,12 @@ fn warn_when_using_beta() {
     ]);
 
     cmd.assert()
+        .success()
         .stderr(contains("Warning: using the `beta"))
         .stderr(contains(
             "` toolchain for gathering the public api is not possible",
         ))
-        .stdout_with_insta("comprehensive_api")
-        .success();
+        .stdout_with_insta("comprehensive_api");
 }
 
 #[test]
@@ -432,8 +432,8 @@ fn diff_public_items() {
     cmd.arg("diff");
     cmd.arg("v0.2.0..v0.3.0");
     cmd.assert()
-        .stdout_with_insta("example_api_diff_v0.2.0_to_v0.3.0")
-        .success();
+        .success()
+        .stdout_with_insta("example_api_diff_v0.2.0_to_v0.3.0");
     let branch_after = git_utils::current_branch(&test_repo_path).unwrap().unwrap();
 
     // Diffing does a git checkout of the commits to diff. Afterwards the
@@ -447,8 +447,8 @@ fn diff_public_items_with_subcommand() {
     cmd.arg("diff");
     cmd.arg("v0.2.0..v0.3.0");
     cmd.assert()
-        .stdout_with_insta("example_api_diff_v0.2.0_to_v0.3.0")
-        .success();
+        .success()
+        .stdout_with_insta("example_api_diff_v0.2.0_to_v0.3.0");
 }
 
 #[test]
@@ -586,8 +586,8 @@ fn diff_public_items_detached_head() {
     cmd.arg("diff");
     cmd.arg("v0.2.0..v0.3.0");
     cmd.assert()
-        .stdout_with_insta("example_api_diff_v0.2.0_to_v0.3.0")
-        .success();
+        .success()
+        .stdout_with_insta("example_api_diff_v0.2.0_to_v0.3.0");
 
     let after = git_utils::current_commit(path).unwrap();
     assert_eq!(before, after);
@@ -622,8 +622,8 @@ fn diff_public_items_with_dirty_tree_succeeds_with_force_option() {
     cmd.arg("v0.2.0..v0.3.0");
     cmd.arg("--force");
     cmd.assert()
-        .stdout_with_insta("example_api_diff_v0.2.0_to_v0.3.0")
-        .success();
+        .success()
+        .stdout_with_insta("example_api_diff_v0.2.0_to_v0.3.0");
 }
 
 /// Test that relative git references like HEAD and HEAD^ work
@@ -643,8 +643,8 @@ fn diff_public_items_relative_refs() {
     cmd.arg("diff");
     cmd.arg("HEAD^..HEAD");
     cmd.assert()
-        .stdout_with_insta("example_api_diff_v0.2.0_to_v0.3.0")
-        .success();
+        .success()
+        .stdout_with_insta("example_api_diff_v0.2.0_to_v0.3.0");
 
     let after = git_utils::current_commit(path).unwrap();
     assert_eq!(before, after);
@@ -724,8 +724,8 @@ fn deny_added_with_diff() {
     cmd.arg("v0.1.0..v0.2.0");
     cmd.arg("--deny=added");
     cmd.assert()
-        .stdout_with_insta("example_api_diff_v0.1.0_to_v0.2.0")
-        .failure();
+        .failure()
+        .stdout_with_insta("example_api_diff_v0.1.0_to_v0.2.0");
 }
 
 #[test]
@@ -768,8 +768,8 @@ fn diff_public_items_with_manifest_path() {
     cmd.arg("diff");
     cmd.arg("v0.2.0..v0.3.0");
     cmd.assert()
-        .stdout_with_insta("example_api_diff_v0.2.0_to_v0.3.0")
-        .success();
+        .success()
+        .stdout_with_insta("example_api_diff_v0.2.0_to_v0.3.0");
 }
 
 #[test]
@@ -789,8 +789,8 @@ fn diff_public_items_with_color() {
     cmd.arg("diff");
     cmd.arg("v0.1.0..v0.2.0");
     cmd.assert()
-        .stdout_with_insta("example_api_diff_v0.1.0_to_v0.2.0_colored")
-        .success();
+        .success()
+        .stdout_with_insta("example_api_diff_v0.1.0_to_v0.2.0_colored");
 }
 
 #[test]
@@ -800,8 +800,8 @@ fn diff_public_items_with_color_arg_after_diff_subcommand() {
     cmd.arg("v0.1.0..v0.2.0");
     cmd.arg("--color=always");
     cmd.assert()
-        .stdout_with_insta("example_api_diff_v0.1.0_to_v0.2.0_colored")
-        .success();
+        .success()
+        .stdout_with_insta("example_api_diff_v0.1.0_to_v0.2.0_colored");
 }
 
 #[test]
@@ -818,8 +818,8 @@ fn list_public_items_with_color_impl(color_arg: &str) {
     let mut cmd = TestCmd::new().with_test_repo();
     cmd.arg(color_arg);
     cmd.assert()
-        .stdout_with_insta("example_api_v0.3.0_colored")
-        .success();
+        .success()
+        .stdout_with_insta("example_api_v0.3.0_colored");
 }
 
 #[test]
@@ -835,8 +835,8 @@ fn diff_public_items_from_files_with_subcommand() {
     cmd.arg(old);
     cmd.arg(new);
     cmd.assert()
-        .stdout_with_insta("example_api_diff_v0.1.0_to_v0.2.0")
-        .success();
+        .success()
+        .stdout_with_insta("example_api_diff_v0.1.0_to_v0.2.0");
 }
 
 #[test]
@@ -852,8 +852,8 @@ fn document_private_items() {
     cmd.arg("--rustdoc-json");
     cmd.arg(json);
     cmd.assert()
-        .stdout_with_insta("example_api-v0.3.0_document-private-items")
-        .success();
+        .success()
+        .stdout_with_insta("example_api-v0.3.0_document-private-items");
 }
 
 #[test]
@@ -876,7 +876,7 @@ fn diff_against_published_version() {
     let mut cmd = TestCmd::new().with_test_repo();
     cmd.arg("diff");
     cmd.arg("0.1.0");
-    cmd.assert().stdout_with_insta("diff_published").success();
+    cmd.assert().success().stdout_with_insta("diff_published");
 }
 
 #[test]
@@ -887,8 +887,8 @@ fn diff_against_published_version_with_lib_name_different_from_package_name() {
     cmd.arg("diff");
     cmd.arg("0.1.0");
     cmd.assert()
-        .stdout_with_insta("other-lib-name-diff")
-        .success();
+        .success()
+        .stdout_with_insta("other-lib-name-diff");
 }
 
 /// Tests that we can diff between two published versions of an arbitrary crate
@@ -902,8 +902,8 @@ fn diff_between_two_published_versions() {
     cmd.arg("0.1.0");
     cmd.arg("0.2.0");
     cmd.assert()
-        .stdout_with_insta("example_api_diff_v0.1.0_to_v0.2.0")
-        .success();
+        .success()
+        .stdout_with_insta("example_api_diff_v0.1.0_to_v0.2.0");
 }
 
 /// Test that `cargo public-api diff latest` works
@@ -935,9 +935,9 @@ fn diff_against_latest_published_version_impl(arg: Option<&str>, expected_stderr
         cmd.arg(arg);
     }
     cmd.assert()
+        .success()
         .stdout_with_insta("diff-latest")
-        .stderr(contains(expected_stderr))
-        .success();
+        .stderr(contains(expected_stderr));
 }
 
 #[test]
@@ -947,7 +947,7 @@ fn diff_published_explicit_package() {
     cmd.arg("example_api");
     cmd.arg("diff");
     cmd.arg("0.1.0");
-    cmd.assert().stdout_with_insta("diff_published").success();
+    cmd.assert().success().stdout_with_insta("diff_published");
 }
 
 #[test]
@@ -957,7 +957,7 @@ fn diff_published_explicit_package_after_diff_subcommand() {
     cmd.arg("0.1.0");
     cmd.arg("-p");
     cmd.arg("example_api");
-    cmd.assert().stdout_with_insta("diff_published").success();
+    cmd.assert().success().stdout_with_insta("diff_published");
 }
 
 #[test]
@@ -969,8 +969,8 @@ fn diff_published_with_all_features() {
     cmd.arg("diff");
     cmd.arg("0.2.1");
     cmd.assert()
-        .stdout_with_insta("diff_published_with_features")
-        .success();
+        .success()
+        .stdout_with_insta("diff_published_with_features");
 }
 
 #[test]
@@ -978,7 +978,7 @@ fn diff_with_features_separated_by_comma() {
     let mut cmd = TestCmd::new().with_test_repo_variant(TestRepoVariant::Features);
     cmd.args(["--features", "feature_a,feature_b"]);
     cmd.args(["diff", "HEAD..HEAD"]);
-    cmd.assert().stdout_with_insta("no_diff").success();
+    cmd.assert().success().stdout_with_insta("no_diff");
 }
 
 #[test]
@@ -986,7 +986,7 @@ fn diff_with_features_separated_by_space_in_single_arg() {
     let mut cmd = TestCmd::new().with_test_repo_variant(TestRepoVariant::Features);
     cmd.args(["--features", "feature_a feature_b"]);
     cmd.args(["diff", "HEAD..HEAD"]);
-    cmd.assert().stdout_with_insta("no_diff").success();
+    cmd.assert().success().stdout_with_insta("no_diff");
 }
 
 /// Expected to fail with an error looking something like "error: none of the
@@ -1025,8 +1025,8 @@ fn list_public_items_from_json_file() {
     cmd.arg("--rustdoc-json");
     cmd.arg(json_file);
     cmd.assert()
-        .stdout_with_insta("example_api-v0.3.0")
-        .success();
+        .success()
+        .stdout_with_insta("example_api-v0.3.0");
 }
 
 #[test]
@@ -1045,7 +1045,7 @@ fn debug_processing() {
 fn short_help() {
     let mut cmd = TestCmd::new().with_separate_target_dir();
     cmd.arg("-h");
-    cmd.assert().stdout_with_insta("help-short").success();
+    cmd.assert().success().stdout_with_insta("help-short");
 }
 
 #[test]
@@ -1053,7 +1053,7 @@ fn short_diff_help() {
     let mut cmd = TestCmd::new().with_separate_target_dir();
     cmd.arg("diff");
     cmd.arg("-h");
-    cmd.assert().stdout_with_insta("help-short-diff").success();
+    cmd.assert().success().stdout_with_insta("help-short-diff");
 }
 
 #[test]
@@ -1062,15 +1062,15 @@ fn short_completions_help() {
     cmd.arg("completions");
     cmd.arg("-h");
     cmd.assert()
-        .stdout_with_insta("help-short-completions")
-        .success();
+        .success()
+        .stdout_with_insta("help-short-completions");
 }
 
 #[test]
 fn long_help() {
     let mut cmd = TestCmd::new();
     cmd.arg("--help");
-    cmd.assert().stdout_with_insta("help-long").success();
+    cmd.assert().success().stdout_with_insta("help-long");
 }
 
 #[test]
@@ -1079,8 +1079,8 @@ fn long_completions_help() {
     cmd.arg("completions");
     cmd.arg("--help");
     cmd.assert()
-        .stdout_with_insta("help-long-completions")
-        .success();
+        .success()
+        .stdout_with_insta("help-long-completions");
 }
 
 #[test]
@@ -1088,7 +1088,7 @@ fn long_diff_help() {
     let mut cmd = TestCmd::new();
     cmd.arg("diff");
     cmd.arg("--help");
-    cmd.assert().stdout_with_insta("help-long-diff").success();
+    cmd.assert().success().stdout_with_insta("help-long-diff");
 }
 
 #[test]
@@ -1248,8 +1248,8 @@ fn test_features(features: &F) {
     }
 
     cmd.assert()
-        .stdout_with_insta(&format!("features-feat{features}.txt"))
-        .success();
+        .success()
+        .stdout_with_insta(&format!("features-feat{features}.txt"));
 }
 
 fn rustdoc_json_path_for_crate(test_crate: &str, target_dir: impl AsRef<Path>) -> PathBuf {

@@ -75,8 +75,9 @@ jobs:
       matrix:
         variant:
           - { name: Ubuntu,  os: ubuntu-latest  }
-          - { name: macOS,   os: macos-latest   }
           - { name: Windows, os: windows-latest }
+          # Disabled because macOS runners are sometimes unavailable.
+          # - { name: macOS,   os: macos-latest   }
     name: cargo test (${{ matrix.variant.name }})
     runs-on: ${{ matrix.variant.os }}
     permissions:

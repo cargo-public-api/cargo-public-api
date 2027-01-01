@@ -40,7 +40,7 @@ pretty_assertions = "1.4.1"
 tempfile = "3.19.1"
 
 [dev-dependencies.itertools]
-version = "0.15.0"
+version = "0.16.0"
 default-features = false
 
 [dev-dependencies.rustdoc-json]
